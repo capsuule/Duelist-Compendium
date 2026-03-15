@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duelist Compendium - PWA Setup Guide</title>
+<style>
+  :root {
+    --gold: #c8a84b;
+    --gold-light: #e8c96a;
+    --dark: #0a0a0f;
+    --dark2: #12121e;
+    --dark3: #1a1a2e;
+    --text: #e8e0cc;
+    --muted: #888;
+    --green: #4caf82;
+    --red: #e05555;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+  h1 {
+    font-size: 2rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+  }
+  .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 2.5rem; }
+  h2 {
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 2rem 0 0.75rem;
+    border-bottom: 1px solid rgba(200,168,75,0.2);
+    padding-bottom: 0.4rem;
+  }
+  p { margin-bottom: 1rem; color: var(--text); }
+  .file-box {
+    background: var(--dark3);
+    border: 1px solid rgba(200,168,75,0.3);
+    border-radius: 8px;
+    margin: 1rem 0 1.5rem;
+    overflow: hidden;
+  }
+  .file-box .label {
+    background: rgba(200,168,75,0.1);
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-family: monospace;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(200,168,75,0.2);
+  }
+  pre {
+    padding: 1rem;
+    font-size: 0.82rem;
+    overflow-x: auto;
+    color: #b8d4a8;
+    font-family: 'Courier New', monospace;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: var(--dark2);
+    border-radius: 8px;
+    border-left: 3px solid var(--gold);
+  }
+  .step-num {
+    min-width: 28px;
+    height: 28px;
+    background: var(--gold);
+    color: var(--dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-right: 0.4rem;
+    margin-bottom: 0.3rem;
+  }
+  .badge-android { background: #3ddc84; color: #000; }
+  .badge-ios { background: #007aff; color: #fff; }
+  .badge-windows { background: #0078d4; color: #fff; }
+  .badge-mac { background: #555; color: #fff; }
+  .note {
+    background: rgba(200,168,75,0.08);
+    border: 1px solid rgba(200,168,75,0.25);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+  }
+  .note strong { color: var(--gold); }
+  .files-list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1rem 0;
+  }
+  .file-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    background: var(--dark2);
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.9rem;
+  }
+  .file-row .icon { font-size: 1.1rem; }
+  .file-row .desc { color: var(--muted); font-size: 0.8rem; font-family: Georgia, serif; margin-left: auto; }
+  hr { border: none; border-top: 1px solid rgba(200,168,75,0.15); margin: 2rem 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>⚔️ Duelist Compendium</h1>
+  <p class="subtitle">PWA Setup Guide — One-tap app install, no app store required</p>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <h2>Step 1 — File Structure</h2>
+  <p>Place all these files in the <strong>same folder</strong> as your existing HTML file. Your folder should look like this:</p>
+  <div class="files-list">
+    <div class="file-row"><span class="icon">📁</span> <span>your-folder/</span></div>
+    <div class="file-row"><span class="icon">📄</span> <span style="padding-left:1.5rem">index.html</span> <span class="desc">← your existing HTML file (rename to index.html)</span></div>
+    <div class="file-row"><span class="icon">📄</span> <span style="padding-left:1.5rem">manifest.json</span> <span class="desc">← included in this package</span></div>
+    <div class="file-row"><span class="icon">📄</span> <span style="padding-left:1.5rem">sw.js</span> <span class="desc">← included in this package</span></div>
+    <div class="file-row"><span class="icon">🖼️</span> <span style="padding-left:1.5rem">icon-192.png</span> <span class="desc">← included in this package</span></div>
+    <div class="file-row"><span class="icon">🖼️</span> <span style="padding-left:1.5rem">icon-512.png</span> <span class="desc">← included in this package</span></div>
+  </div>
+
+  <div class="note">
+    <strong>Important:</strong> Your HTML file must be named <code>index.html</code> for this to work correctly. If it has a different name, either rename it or update the <code>"start_url"</code> in <code>manifest.json</code> to match your filename.
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <h2>Step 2 — Add This Snippet to Your HTML</h2>
+  <p>Open your <code>index.html</code> and paste this code inside your <code>&lt;head&gt;</code> tag (right after <code>&lt;meta charset="UTF-8"&gt;</code> works great):</p>
+
+  <div class="file-box">
+    <div class="label">Paste inside &lt;head&gt; of your index.html</div>
+    <pre>&lt;!-- PWA: Duelist Compendium --&gt;
+&lt;meta name="theme-color" content="#c8a84b"&gt;
+&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;
+&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;
+&lt;meta name="apple-mobile-web-app-title" content="Duelist Compendium"&gt;
+&lt;meta name="mobile-web-app-capable" content="yes"&gt;
+&lt;link rel="manifest" href="manifest.json"&gt;
+&lt;link rel="apple-touch-icon" href="icon-192.png"&gt;
+
+&lt;script&gt;
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () =&gt; {
+      navigator.serviceWorker.register('./sw.js')
+        .then(() =&gt; console.log('[DC] Service Worker registered'))
+        .catch(err =&gt; console.warn('[DC] SW failed:', err));
+    });
+  }
+&lt;/script&gt;</pre>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <h2>Step 3 — How to Serve It Locally</h2>
+  <p>PWAs require a local server to work (browsers block service workers on raw <code>file://</code> paths). Here are the easiest options:</p>
+
+  <div class="step">
+    <div class="step-num">A</div>
+    <div>
+      <strong><span class="badge badge-windows">Windows</span><span class="badge badge-mac">Mac</span> Python (built-in, easiest)</strong><br>
+      Open a terminal in your folder and run:<br>
+      <code style="background:var(--dark3);padding:0.2rem 0.5rem;border-radius:4px;font-size:0.85rem">python3 -m http.server 8080</code><br>
+      Then open <strong>http://localhost:8080</strong> in Chrome.
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">B</div>
+    <div>
+      <strong><span class="badge badge-android">Android</span> Via USB or Wi-Fi from your PC</strong><br>
+      Run the Python server on your PC, then on your Android phone open Chrome and go to <strong>http://YOUR-PC-IP:8080</strong> (e.g. <code>http://192.168.1.5:8080</code>). Find your PC's IP in Network Settings.
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">C</div>
+    <div>
+      <strong><span class="badge badge-android">Android</span> All-in-one on phone — Termux</strong><br>
+      Install <a href="https://termux.dev" style="color:var(--gold)">Termux</a> (free, F-Droid or Play Store), then:<br>
+      <code style="background:var(--dark3);padding:0.2rem 0.5rem;border-radius:4px;font-size:0.85rem">pkg install python && python -m http.server 8080</code><br>
+      Open Chrome → <strong>http://localhost:8080</strong>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">D</div>
+    <div>
+      <strong><span class="badge badge-ios">iOS</span> iPhone/iPad — Secure ShellFish or a-Shell</strong><br>
+      Install <strong>a-Shell</strong> (free on App Store). Transfer your files via AirDrop or Files app, then run <code>python3 -m http.server 8080</code> and open Safari → <strong>http://localhost:8080</strong>.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <h2>Step 4 — Install as an App</h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div>
+      <span class="badge badge-android">Android — Chrome</span><br>
+      Open the site → tap the <strong>⋮ menu</strong> → <strong>"Add to Home Screen"</strong> → <strong>"Install"</strong>. Done — it's on your home screen like a real app, opens fullscreen.
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div>
+      <span class="badge badge-ios">iPhone/iPad — Safari</span><br>
+      Open the site in Safari → tap the <strong>Share button (□↑)</strong> → scroll down → <strong>"Add to Home Screen"</strong> → tap <strong>Add</strong>.
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div>
+      <span class="badge badge-windows">Windows</span><span class="badge badge-mac">Mac</span> <strong>Chrome</strong><br>
+      Open the site → look for the <strong>install icon (⊕)</strong> in the address bar → click it → <strong>"Install"</strong>. Opens as its own window.
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="note">
+    <strong>💡 Pro tip:</strong> Once installed and opened once, the service worker caches everything. After that, the app works completely offline — no server needed, no Wi-Fi, nothing. Perfect for tournaments or on-the-go reference.
+  </div>
+
+  <p style="color:var(--muted); font-size:0.85rem; margin-top:2rem; text-align:center;">Duelist Compendium PWA Package · Built for local-first use</p>
+
+</div>
+</body>
+</html>
